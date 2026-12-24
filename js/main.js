@@ -19,11 +19,10 @@ $(document).ready(function () {
   // Start initial Language setup
   let langKey = null;
   try { langKey = localStorage.getItem("language"); } catch (error) { /* storage disabled */ }
-  if (langKey == null) {
-    changeLanguage("de");
-  } else {
-    changeLanguage(langKey);
-  }
+  const requestedLanguage = new URLSearchParams(window.location.search).get("lang");
+  if (requestedLanguage === "de" || requestedLanguage === "tr") langKey = requestedLanguage;
+  // Only an explicit language choice is persisted; the initial default is not stored.
+  changeLanguage(langKey === "tr" ? "tr" : "de", false);
   // End initial Language setup
 
   // Start mobile Nav
@@ -58,14 +57,14 @@ function toggleMobileMenu() {
   $(".menu-icon").toggleClass("d-none");
 }
 
-function changeLanguage(langKey) {
+function changeLanguage(langKey, persistChoice = true) {
 
   langKey = langKey === "tr" ? "tr" : "de";
-  setLanguage(langKey);
+  if (persistChoice) setLanguage(langKey);
   document.documentElement.lang = langKey;
   language = langKey;
   // Resolve correctly at /, /index.html and a GitHub Pages project subdirectory.
-  var jsonUrl = new URL("language/" + langKey + ".json?v=maps-options-1", document.baseURI).href;
+  var jsonUrl = new URL("language/" + langKey + ".json?v=privacy-1", document.baseURI).href;
 
   $.ajax({
     url: jsonUrl,
@@ -95,6 +94,12 @@ function changeLanguage(langKey) {
   });
 
   updateTranslations();
+  document.querySelectorAll("[data-privacy-link]").forEach((link) => {
+    const page = langKey === "tr" ? "gizlilik.html" : "datenschutz.html";
+    const section = link.dataset.privacySection;
+    link.setAttribute("href", page + (section ? "#" + section : ""));
+    link.textContent = language.privacy_policy_link || (langKey === "tr" ? "Gizlilik bildirimi" : "Datenschutzerklärung");
+  });
   document.dispatchEvent(new CustomEvent("praxis:languagechange", {
     detail: { language: langKey, translations: language }
   }));

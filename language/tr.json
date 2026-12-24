@@ -118,5 +118,6 @@
   "cookie_map_choice": "Onayınız 180 gün saklanır. “Haritayı devre dışı bırak” düğmesi veya gizlilik ayarları üzerinden istediğiniz zaman geri alınabilir. Onay vermeden de harici bağlantıdan yol tarifini açabilirsiniz.",
   "cookie_map_link_label": "Google Maps’te yol tarifini aç (yeni sekme veya uygulama)",
   "cookie_map_load": "Onayla ve haritayı yükle",
-  "cookie_map_revoke": "Haritayı devre dışı bırak"
+  "cookie_map_revoke": "Haritayı devre dışı bırak",
+  "privacy_policy_link": "Gizlilik bildirimi"
 }

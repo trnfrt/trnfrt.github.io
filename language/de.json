@@ -101,5 +101,6 @@
   "cookie_map_choice": "Ihre Einwilligung wird für 180 Tage gespeichert. Sie können sie jederzeit über „Karte deaktivieren“ oder die Datenschutz-Einstellungen widerrufen. Ohne Einwilligung können Sie die Route über den externen Link öffnen.",
   "cookie_map_link_label": "Route in Google Maps öffnen (neuer Tab oder App)",
   "cookie_map_load": "Zustimmen und Karte laden",
-  "cookie_map_revoke": "Karte deaktivieren"
+  "cookie_map_revoke": "Karte deaktivieren",
+  "privacy_policy_link": "Datenschutzerklärung"
 }

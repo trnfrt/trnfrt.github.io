@@ -229,13 +229,23 @@ iframe[data-consent-service][hidden] {
 
 .cookie-footer {
   display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   justify-content: center;
+  gap: 12px 24px;
   padding: 24px 90px;
   background: #eef2f6;
 }
 
 .cookie-footer button {
   min-width: 180px;
+}
+
+.cookie-footer > a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 600;
 }
 
 .cookie-status {
@@ -249,6 +259,10 @@ iframe[data-consent-service][hidden] {
 }
 
 @media (max-width: 600px) {
+  .cookie-footer {
+    padding: 20px 80px 20px 20px;
+  }
+
   .cookie-actions button {
     flex-basis: 100%;
   }

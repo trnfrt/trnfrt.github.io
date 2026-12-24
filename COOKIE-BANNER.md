@@ -27,7 +27,7 @@ Poppins and Caveat remain self-hosted. Their WOFF2 files, German/Turkish charact
 
 Merge the package into your existing site. Keep your existing image folder: the original source upload did not contain `images/`.
 
-The main integration changes are:
+The Maps integration uses these files:
 
 - `index.html`
 - `js/cookie-consent.js`
@@ -36,16 +36,24 @@ The main integration changes are:
 - `language/de.json`
 - `language/tr.json`
 
-The package also contains the existing local-font files and other source files. Main CSS, consent CSS, scripts and translation URLs use a new version parameter to avoid reusing cached code from the earlier banner implementation.
+The package also contains the existing local-font files and other source files. Local stylesheet, script and translation URLs use a version parameter to avoid reusing older cached files.
 
 No build step or npm dependency is required to deploy. Serve the site over HTTP/HTTPS because its existing language loader requests JSON files. Root, `/index.html` and project-subdirectory URLs are supported.
 
 Historical HTML/offline pages and archived documents are preserved from the upload. The main page is the consent integration target.
 
-The detailed Maps information does not replace the site's full privacy notice or legal notice. Those still need the actual hosting, business and data-processing information.
+The package now includes German (`datenschutz.html`) and Turkish (`gizlilik.html`) website privacy pages. The footer and Maps settings link to the selected language. These static pages remain readable with JavaScript disabled.
+
+This first privacy commit documents the confirmed website processing. Practice-specific messaging, appointments, access and retention details remain for the follow-up after the owner's four answers. The Impressum and professional-qualification wording are separate tasks.
+
+Additional privacy files: `datenschutz.html`, `gizlilik.html` and `css/privacy.css`. `js/main.js`, `css/cookie-consent.css`, the main-page links and the language labels are updated for this integration. The initial default language is not written automatically; selecting a language on the main website saves that preference. Privacy-page return links carry the selected display language in their query string.
+
+Public navigation uses the custom domain and relative links. The privacy notice identifies GitHub as hosting provider and links to its corporate privacy statement, without adding the personal GitHub Pages address or a repository link.
 
 ## Verification
 
-Twelve Chromium browser scenarios passed: default blocking with both options visible, an independent directions popup, inline consent on the same page, withdrawal and reload, privacy settings and keyboard behavior, German/Turkish controls, previous decisions and expiry, malformed/expired preferences, blocked storage, cross-tab withdrawal, JavaScript disabled, mobile widths (320/390/768px), desktop, direct `/index.html` navigation and a project subdirectory.
+Eighteen Chromium browser scenarios passed. The existing Maps checks cover default blocking with both options visible, an independent directions popup, inline consent on the same page, withdrawal and reload, privacy settings and keyboard behavior, German/Turkish controls, previous decisions and expiry, malformed/expired preferences, blocked storage, cross-tab withdrawal, JavaScript disabled, mobile widths (320/390/768px), desktop, direct `/index.html` navigation and a project subdirectory.
+
+The privacy checks cover language-aware footer/dialog links, both static pages with JavaScript disabled, language navigation and return links, storage only after an explicit language choice, blocked storage, section links, narrow screens and project-subdirectory URLs. All 44 original image/picture/source entries are preserved. Existing translation values, font files, the Maps consent script, main site styles, `CNAME`, `.gitignore` and archived files are unchanged from the latest source ZIP.
 
 The tests rendered the actual site and local font files through request interception. Google responses were mocked. They verify the outgoing destination URLs, map gating, popup behavior and font decoding, rather than Google's live service availability. Image rendering remains limited by the source ZIP's missing image folder.
