@@ -1,0 +1,30 @@
+[
+  {
+    "file": "poppins/poppins-latin-ext-300-normal.woff2",
+    "source": "@fontsource/poppins",
+    "version": "5.3.1",
+    "weight": 300,
+    "sha256": "33ff412e573782b800c68bb81a6be6f987ad40c36b681aeeaf188e723a9fc46c"
+  },
+  {
+    "file": "poppins/poppins-latin-300-normal.woff2",
+    "source": "@fontsource/poppins",
+    "version": "5.3.1",
+    "weight": 300,
+    "sha256": "78bc3aa78faec288bbb3bf26c9a0fa4eb67b1e69da94a17233c5cab60525efdb"
+  },
+  {
+    "file": "caveat/caveat-latin-ext-400-normal.woff2",
+    "source": "@fontsource/caveat",
+    "version": "5.3.1",
+    "weight": 400,
+    "sha256": "b887f256176087e22d2374d634ba7d1e9def523bc02babe2eca3efa25b32ecd7"
+  },
+  {
+    "file": "caveat/caveat-latin-400-normal.woff2",
+    "source": "@fontsource/caveat",
+    "version": "5.3.1",
+    "weight": 400,
+    "sha256": "d0b7b931b8980049327e8f8f9ac264617c8200b8422d62e886473d3d9527bad3"
+  }
+]

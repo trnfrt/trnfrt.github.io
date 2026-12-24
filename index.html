@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="de">
 
 <head>
   <meta charset="UTF-8">
@@ -12,7 +12,9 @@
   <link rel="stylesheet" href="css/media-queries.css"> -->
 
   <!-- <link rel="stylesheet" href="css/main-min.css"> -->
-  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/main.css?v=maps-options-1">
+  <link rel="stylesheet" href="css/cookie-consent.css?v=maps-options-1">
+  <script src="js/cookie-consent.js?v=maps-options-1" defer></script>
 
   <!--Start Seo Fix-->
   <meta name="description"
@@ -21,7 +23,7 @@
   <!--End Seo Fix-->
 
   <script src="js/jquery-3.7.1.min.js"></script>
-  <script src="js/main.js"></script>
+  <script src="js/main.js?v=maps-options-1"></script>
   <!-- <script>
     var language;
 
@@ -712,10 +714,29 @@
               <div class="day-item open-day" data-lang="weekday_6 ">Samstag</div>
               <div class="day-item d-none" data-lang="weekday_7">Sonntag</div>
             </div>
-            <iframe class="contact-map"
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2560.6462701631594!2d8.233213800000001!3d50.074185899999996!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47bdbe0a638db803%3A0x9ef0c66ac2526bbd!2sEmanuel-Geibel-Stra%C3%9Fe%2018%2C%2065185%20Wiesbaden!5e0!3m2!1sen!2sde!4v1700676294207!5m2!1sen!2sde"
-              style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+            <div class="consent-ui consent-map-placeholder" data-consent-map-placeholder>
+              <h3 data-consent-text="cookie_map_title">Karte zur Praxis</h3>
+              <p data-consent-text="cookie_map_description">Mit „Zustimmen und Karte laden“ erlauben Sie das Laden von Google Maps auf dieser Seite. Google erhält Ihre IP-Adresse und Browserdaten und kann Cookies einsetzen. Eine Übermittlung in die USA ist möglich.</p>
+              <p class="map-consent-choice" data-consent-text="cookie_map_choice">Ihre Einwilligung wird für 180 Tage gespeichert. Sie können sie jederzeit über „Karte deaktivieren“ oder die Datenschutz-Einstellungen widerrufen. Ohne Einwilligung können Sie die Route über den externen Link öffnen.</p>
+              <button id="map-consent-load" type="button" data-consent-text="cookie_map_load" hidden>Zustimmen und Karte laden</button>
+              <noscript><p>JavaScript ist deaktiviert. Nutzen Sie den externen Link für die Route. / JavaScript kapalı. Yol tarifi için harici bağlantıyı kullanabilirsiniz.</p></noscript>
+            </div>
+            <!-- No src: even a lazy iframe would contact Google before consent. -->
+            <iframe class="contact-map" data-consent-service="maps" hidden
+              data-consent-src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2560.6462701631594!2d8.233213800000001!3d50.074185899999996!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47bdbe0a638db803%3A0x9ef0c66ac2526bbd!2sEmanuel-Geibel-Stra%C3%9Fe%2018%2C%2065185%20Wiesbaden!5e0!3m2!1sen!2sde!4v1700676294207!5m2!1sen!2sde"
+              style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer"
               title="Wiesbaden office location"></iframe>
+            <div class="consent-ui map-actions">
+              <a id="map-directions" class="map-directions-link"
+                href="https://www.google.com/maps/dir/?api=1&amp;destination=Emanuel-Geibel-Strasse+18+65185+Wiesbaden"
+                target="_blank" rel="noopener noreferrer" data-consent-text="cookie_map_link"
+                aria-label="Route in Google Maps öffnen (neuer Tab oder App)" data-consent-aria-label="cookie_map_link_label">Route in Google Maps öffnen</a>
+              <button type="button" class="cookie-secondary" data-consent-open
+                data-consent-text="cookie_map_settings" hidden>Datenschutz und Einstellungen</button>
+              <button id="map-consent-revoke" type="button" class="cookie-secondary"
+                data-consent-text="cookie_map_revoke" hidden>Karte deaktivieren</button>
+              <p class="cookie-storage-notice" data-consent-storage-notice data-consent-text="cookie_storage_notice" hidden>Ihre Auswahl gilt nur für diesen Seitenaufruf, da Ihr Browser die lokale Speicherung nicht zulässt.</p>
+            </div>
             <!-- <iframe class="contact-map"
               src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2558.489655540568!2d8.659142!3d50.114558699999996!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47bd09511f2633d3%3A0x5f0f6c757bc84980!2sArndtstra%C3%9Fe%2011%2C%2060325%20Frankfurt%20am%20Main!5e0!3m2!1sen!2sde!4v1700676883333!5m2!1sen!2sde"
               style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
@@ -790,6 +811,47 @@
       </path>
     </svg>
   </a>
+  <footer class="consent-ui cookie-footer">
+    <button id="cookie-settings-reopen" type="button" class="cookie-secondary" data-consent-open
+      data-consent-text="cookie_settings_title" aria-haspopup="dialog" aria-controls="cookie-settings" hidden>Datenschutz-Einstellungen</button>
+  </footer>
+
+  <dialog id="cookie-settings" class="consent-ui cookie-settings" aria-labelledby="cookie-settings-title">
+    <div class="cookie-settings-header">
+      <h2 id="cookie-settings-title" data-consent-text="cookie_settings_title">Datenschutz-Einstellungen</h2>
+      <button id="cookie-close" type="button" class="cookie-secondary cookie-close"
+        aria-label="Ohne Speichern schließen" data-consent-aria-label="cookie_close_label" autofocus>&times;</button>
+    </div>
+    <p data-consent-text="cookie_settings_intro">Sie entscheiden, ob Google Maps geladen werden darf. Ohne Einwilligung bleibt die Karte deaktiviert. Die Schriftarten werden direkt von dieser Website geladen.</p>
+
+    <div class="cookie-service">
+      <label for="cookie-necessary">
+        <input id="cookie-necessary" type="checkbox" checked disabled aria-describedby="cookie-necessary-description">
+        <span data-consent-text="cookie_necessary_title">Notwendige Einstellungen (immer aktiv)</span>
+      </label>
+      <p id="cookie-necessary-description" data-consent-text="cookie_necessary_description">Ihre Einwilligungsentscheidung wird für 180 Tage lokal auf Ihrem Gerät gespeichert. Ihre Spracheinstellung bleibt bis zur Löschung gespeichert. Diese Einstellungen dienen nicht dem Tracking.</p>
+    </div>
+    <div class="cookie-service">
+      <label for="cookie-maps">
+        <input id="cookie-maps" type="checkbox" aria-describedby="cookie-maps-description cookie-provider">
+        <span>Google Maps</span>
+      </label>
+      <p id="cookie-maps-description" data-consent-text="cookie_maps_description">Zeigt die Karte zur Praxis an. Google erhält dabei Ihre IP-Adresse und Browser-/Geräteinformationen und kann Cookies einsetzen. Ohne Einwilligung wird keine Verbindung zum Kartendienst aufgebaut.</p>
+    </div>
+
+    <p id="cookie-provider" class="cookie-provider" data-consent-text="cookie_provider">Anbieter von Google Maps ist Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland. Eine Übermittlung an Google LLC in den USA ist möglich. Google kann Daten in eigener Verantwortung verarbeiten; Speicherdauer und weitere Verarbeitung sind in Googles Datenschutzhinweisen beschrieben.</p>
+    <p class="cookie-provider"><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer"
+        data-consent-text="cookie_google_privacy">Datenschutzhinweise von Google (externer Link)</a></p>
+    <p class="cookie-controller" data-consent-text="cookie_controller">Verantwortlich für diese Website: Fırat Turan, Emanuel-Geibel-Str. 18, 65185 Wiesbaden, firatturan@web.de.</p>
+    <p class="cookie-withdrawal" data-consent-text="cookie_withdrawal">Die Einwilligung ist freiwillig und kann jederzeit über „Karte deaktivieren“ oder die Datenschutz-Einstellungen widerrufen werden. Ein Widerruf wirkt für die Zukunft. Das Schließen dieses Fensters ändert Ihre bisherige Auswahl nicht.</p>
+    <p class="cookie-storage-notice" data-consent-storage-notice data-consent-text="cookie_storage_notice" hidden>Ihre Auswahl gilt nur für diesen Seitenaufruf, da Ihr Browser die lokale Speicherung nicht zulässt.</p>
+    <div class="cookie-actions">
+      <button type="button" data-consent-action="reject" data-consent-text="cookie_reject">Google Maps deaktivieren</button>
+      <button id="cookie-save" type="button" class="cookie-secondary" data-consent-text="cookie_save">Auswahl speichern</button>
+      <button type="button" data-consent-action="accept" data-consent-text="cookie_accept">Google Maps erlauben</button>
+    </div>
+  </dialog>
+  <p id="cookie-status" class="cookie-status" role="status" aria-live="polite"></p>
 </body>
 
 </html>

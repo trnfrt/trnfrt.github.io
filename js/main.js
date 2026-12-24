@@ -17,7 +17,8 @@ $(document).ready(function () {
   // End (Back/Forward Cache)
 
   // Start initial Language setup
-  let langKey = localStorage.getItem("language");
+  let langKey = null;
+  try { langKey = localStorage.getItem("language"); } catch (error) { /* storage disabled */ }
   if (langKey == null) {
     changeLanguage("de");
   } else {
@@ -59,26 +60,12 @@ function toggleMobileMenu() {
 
 function changeLanguage(langKey) {
 
-  //localStorage.getItem("language") == null ? setLanguage(langKey) : false;
+  langKey = langKey === "tr" ? "tr" : "de";
   setLanguage(langKey);
-  language = localStorage.getItem("language");
-  var jsonUrl = "";
-
-  if (location.hostname === "localhost" || location.hostname === "127.0.0.1") {
-    //'http://localhost:5500/language/de.json'
-    jsonUrl =
-      window.location.origin +
-      "/language/" +
-      localStorage.getItem("language") +
-      ".json";
-  } else {
-    jsonUrl =
-      window.location.origin +
-      window.location.pathname +
-      "language/" +
-      localStorage.getItem("language") +
-      ".json";
-  }
+  document.documentElement.lang = langKey;
+  language = langKey;
+  // Resolve correctly at /, /index.html and a GitHub Pages project subdirectory.
+  var jsonUrl = new URL("language/" + langKey + ".json?v=maps-options-1", document.baseURI).href;
 
   $.ajax({
     url: jsonUrl,
@@ -89,7 +76,7 @@ function changeLanguage(langKey) {
         window.location.origin +
         window.location.pathname +
         "language/" +
-        localStorage.getItem("language") +
+        langKey +
         ".json";
     },
     success: function () {
@@ -108,13 +95,16 @@ function changeLanguage(langKey) {
   });
 
   updateTranslations();
+  document.dispatchEvent(new CustomEvent("praxis:languagechange", {
+    detail: { language: langKey, translations: language }
+  }));
 
   $(".site-language img").css("opacity", "0.5");
   $(`.icon-${langKey} img`).css("opacity", "1");
 }
 
 function setLanguage(lang) {
-  localStorage.setItem("language", lang);
+  try { localStorage.setItem("language", lang); } catch (error) { /* storage disabled */ }
 }
 
 function updateTranslations() {
