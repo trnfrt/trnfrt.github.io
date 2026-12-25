@@ -64,7 +64,7 @@ function changeLanguage(langKey, persistChoice = true) {
   document.documentElement.lang = langKey;
   language = langKey;
   // Resolve correctly at /, /index.html and a GitHub Pages project subdirectory.
-  var jsonUrl = new URL("language/" + langKey + ".json?v=privacy-1", document.baseURI).href;
+  var jsonUrl = new URL("language/" + langKey + ".json?v=privacy-2", document.baseURI).href;
 
   $.ajax({
     url: jsonUrl,

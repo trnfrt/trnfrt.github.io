@@ -44,13 +44,17 @@ Historical HTML/offline pages and archived documents are preserved from the uplo
 
 The package now includes German (`datenschutz.html`) and Turkish (`gizlilik.html`) website privacy pages. The footer and Maps settings link to the selected language. These static pages remain readable with JavaScript disabled.
 
-This first privacy commit documents the confirmed website processing. Practice-specific messaging, appointments, access and retention details remain for the follow-up after the owner's four answers. The Impressum and professional-qualification wording are separate tasks.
+The second privacy update includes the owner's confirmed answers: paper appointments with year-end diary replacement/destruction, sole internal access by Fırat Turan, the regular WhatsApp app with practice-side chat history on the phone and no cloud backups, and online counselling through Zoom or FaceTime without practice recordings. The online-counselling FAQ is updated in both languages. These services are not embedded into the site.
+
+The owner has not yet established a message-deletion routine. No fixed one-year deletion promise is published. Provider-account arrangements and the legal basis/information for sensitive counselling content still need to match the actual practice. The notice describes the website, appointment organisation and technical video use; it does not claim all counselling records are covered. The Impressum and professional-qualification wording are separate tasks.
 
 Additional privacy files: `datenschutz.html`, `gizlilik.html` and `css/privacy.css`. `js/main.js`, `css/cookie-consent.css`, the main-page links and the language labels are updated for this integration. The initial default language is not written automatically; selecting a language on the main website saves that preference. Privacy-page return links carry the selected display language in their query string.
 
 Public navigation uses the custom domain and relative links. The privacy notice identifies GitHub as hosting provider and links to its corporate privacy statement, without adding the personal GitHub Pages address or a repository link.
 
 ## Verification
+
+The phase 1 checks below describe the previous package. Phase 2 preserves the Maps script and all font, style and image files. Seven focused browser scenarios passed for its privacy pages, language/navigation behaviour and online-counselling FAQ. Both privacy pages have 13 working section links, fit widths from 320 to 1440 pixels and request no external content. The separate owner review note records the scope and limits of these checks.
 
 Eighteen Chromium browser scenarios passed. The existing Maps checks cover default blocking with both options visible, an independent directions popup, inline consent on the same page, withdrawal and reload, privacy settings and keyboard behavior, German/Turkish controls, previous decisions and expiry, malformed/expired preferences, blocked storage, cross-tab withdrawal, JavaScript disabled, mobile widths (320/390/768px), desktop, direct `/index.html` navigation and a project subdirectory.
 
